@@ -1,0 +1,158 @@
+/* ===== Base (match index & signup) ===== */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #fff; color: #0f172a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: 16px;  /* index/signup scale */
+}
+img { max-width: 100%; display: block; }
+.container { width: min(1225px, 95%); margin: 20px auto; }
+
+/* ===== Top-left logo (same as index/signup) ===== */
+.topbar { padding: 0; }
+.logo-only{
+  height: clamp(80px, 10vw, 120px);
+  width: auto; object-fit: contain;
+  margin-left: 0; opacity: .98;
+}
+
+/* ===== Layout (same grid + fluid gap like index/signup) ===== */
+.hero{
+  display: grid;
+  grid-template-columns: 1fr 1fr;         /* দুই কলাম সমান — index/signup */
+  gap: clamp(32px, 6vw, 80px);            /* ফ্লুইড গ্যাপ */
+  align-items: start;
+  margin-top: 24px;
+}
+@media (max-width: 900px){
+  .hero{ grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ===== Left column (match index/signup) ===== */
+.left{ /* কোনো negative margin নয় */ }
+.figure{
+  width: clamp(220px, 26vw, 340px);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  margin: 12px 0 20px;
+}
+.title{
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  margin: 12px 0;
+  line-height: 1.12;
+}
+.sub{
+  font-size: clamp(14px, 1.6vw, 18px);
+  margin: 0 0 10px; color:#334155;
+}
+.sub a{ color:#2563eb; text-decoration:none; font-weight:700; }
+
+/* ===== Right login card (same rhythm as index/signup card) ===== */
+.card{
+  justify-self: end;
+  width: 100%;
+  max-width: clamp(560px, 44vw, 820px);   /* ফ্লুইড কার্ড প্রস্থ */
+  background:#fff; border-radius: 18px;
+  padding: clamp(22px, 3vw, 36px);
+  border:1px solid rgba(15,23,42,.10);
+  box-shadow: 0 20px 50px rgba(2,6,23,.15);
+}
+.card-title{
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800; margin: 4px 0 10px;
+  text-align:center;
+}
+.card-sub{
+  color:#475569; text-align:center;
+  margin: 0 0 clamp(14px, 2vw, 20px);
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+
+/* ===== Form (large but compact like signup) ===== */
+.form{ display: grid; gap: clamp(14px, 2vw, 20px); }
+.field{ display:block; }
+
+.input-wrap{
+  position: relative; background:#fff;
+  border: 1.4px solid #e5e7eb; border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.02);
+}
+.input-wrap input{
+  width:100%; border:0; outline:none; background:#fff !important;
+  height: clamp(46px, 6.5vw, 58px);
+  line-height: clamp(46px, 6.5vw, 58px);
+  padding: 0 clamp(40px, 3.2vw, 54px) 0 16px;
+  font-size: clamp(14px, 1.7vw, 18px);
+  color:#0f172a;
+}
+.input-wrap input::placeholder{ color:#9ca3af; }
+.input-wrap:focus-within{
+  border-color:#3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+}
+
+/* Password eye (same scale) */
+.eye{
+  position:absolute; right:8px; top:50%;
+  transform: translateY(-50%);
+  width: clamp(30px, 4vw, 38px);
+  height: clamp(30px, 4vw, 38px);
+  border:0; background:transparent; cursor:pointer;
+  color:#64748b; font-size: clamp(18px, 2.4vw, 24px);
+}
+
+/* Remember + Forgot row */
+.row-between{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top: -2px;
+}
+.remember{ display:flex; align-items:center; gap:10px; color:#475569; font-size:16px; }
+.remember input{ width:18px; height:18px; }
+.muted{ color:#2563eb; text-decoration:none; font-weight:700; font-size:16px; }
+
+/* Primary button (match signup) */
+.btn-primary{
+  margin-top: 6px;
+  display:block; width:100%;
+  background:#3b82f6; color:#fff; border:0; cursor:pointer;
+  font-weight:800; font-size: clamp(14px, 1.7vw, 18px);
+  padding: clamp(12px, 1.8vw, 16px) 0;
+  border-radius: 12px;
+  box-shadow: 0 12px 26px rgba(59,130,246,.26);
+  transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 16px 28px rgba(59,130,246,.28); }
+
+/* Alt text (reuse) */
+.alt{ text-align:center; margin: 12px 0 0; color:#0f172a; font-weight:700; font-size: clamp(13px, 1.6vw, 16px); }
+
+/* Social buttons (optional) */
+.btn-social{
+  margin-top: 14px;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  width:100%; background:#fff; border:1px solid #e5e7eb; border-radius:12px;
+  padding: 14px 0; font-size:16px; font-weight:700; color:#0f172a;
+  box-shadow: 0 6px 18px rgba(2,6,23,.06); cursor:pointer;
+}
+
+/* Autofill Fix */
+.input-wrap input:-webkit-autofill{
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #0f172a !important;
+}
+
+/* ===== (Optional) Animations if you add icons ===== */
+@keyframes floatY{ 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0)} }
+@keyframes pulse{ 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+@keyframes rotate360{ from{transform:rotate(0)} to{transform:rotate(360deg)} }
+.icon-float{ animation: floatY 2.4s ease-in-out infinite; }
+.icon-pulse{ animation: pulse 2.2s ease-in-out infinite; }
+.icon-rotate{ animation: rotate360 4.5s linear infinite; }
+.icon-rotate-slow{ animation: rotate360 8s linear infinite; }
+.icon-bounce{ animation: floatY 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce){
+  .icon-float,.icon-pulse,.icon-rotate,.icon-rotate-slow,.icon-bounce{ animation:none; }
+}
